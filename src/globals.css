@@ -117,10 +117,54 @@
     background-image: var(--gradient-brand);
   }
 
-  /* Sidebar: a warm purple-to-magenta gradient, with no blue. */
+  /* Sidebar: the brand gradient shows through the shadcn panel, which is made transparent here. */
   .sidebar-surface {
-    background-color: #711482;
-    background-image: linear-gradient(160deg, #711482 0%, #8c2b90 100%);
+    background-color: #0200c5;
+    background-image: linear-gradient(100deg, #0a03c5 0%, #3b12b1 42%, #631ea1 78%, #8c2b90 100%);
+  }
+
+  .sidebar-surface [data-sidebar="sidebar"] {
+    background: transparent;
+  }
+
+  .sidebar-surface [data-sidebar="menu-item"] {
+    animation: sidebar-item-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .sidebar-surface [data-sidebar="menu-item"]:nth-child(2) { animation-delay: 0.05s; }
+  .sidebar-surface [data-sidebar="menu-item"]:nth-child(3) { animation-delay: 0.1s; }
+  .sidebar-surface [data-sidebar="menu-item"]:nth-child(4) { animation-delay: 0.15s; }
+  .sidebar-surface [data-sidebar="menu-item"]:nth-child(5) { animation-delay: 0.2s; }
+  .sidebar-surface [data-sidebar="menu-item"]:nth-child(6) { animation-delay: 0.25s; }
+
+  .sidebar-surface [data-sidebar="menu-button"] {
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.25s ease;
+  }
+
+  .sidebar-surface [data-sidebar="menu-button"]:hover {
+    transform: translateX(4px);
+    background-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .sidebar-surface [data-sidebar="menu-button"][data-active="true"] {
+    background-color: #ffffff;
+    color: #31439b;
+    box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.35);
+  }
+
+  @keyframes sidebar-item-in {
+    from {
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
   }
 
   /* Brand panel: the Agivant gradient, used as an accent surface, not a page background. */
