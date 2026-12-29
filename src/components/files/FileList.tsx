@@ -266,12 +266,19 @@ export function FileList({ roomId }: { roomId: number }) {
                   {visibleFiles.map((file) => {
                     const canDelete = data.canManage || file.uploaderId === data.currentUserId;
                     return (
-                      <TableRow key={file.id}>
+                      <TableRow key={file.id} className="transition-colors hover:bg-accent/40">
                         <TableCell>
-                          <p className="font-medium break-all">{file.name}</p>
-                          <p className="text-xs text-muted-foreground">
-                            {formatBytes(file.size)} · <span title={file.sha256} className="font-mono">SHA-256 {file.sha256.slice(0, 12)}…</span>
-                          </p>
+                          <div className="flex items-center gap-3">
+                            <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-primary">
+                              <FileText className="size-4" aria-hidden="true" />
+                            </div>
+                            <div className="min-w-0">
+                              <p className="break-all font-medium">{file.name}</p>
+                              <p className="text-xs text-muted-foreground">
+                                {formatBytes(file.size)} · <span title={file.sha256} className="font-mono">SHA-256 {file.sha256.slice(0, 12)}…</span>
+                              </p>
+                            </div>
+                          </div>
                         </TableCell>
                         <TableCell className="hidden text-muted-foreground md:table-cell">{file.uploaderName ?? "Former member"}</TableCell>
                         <TableCell className="hidden text-muted-foreground lg:table-cell">{formatDate(file.uploadedAt)}</TableCell>

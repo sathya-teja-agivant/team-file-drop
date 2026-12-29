@@ -1,11 +1,18 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
-import { Loader2, ShieldCheck } from "lucide-react";
+import { motion } from "motion/react";
+import { ArrowRight, FolderKanban, Loader2, ShieldCheck, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/lib/auth";
+
+const HIGHLIGHTS = [
+  { icon: FolderKanban, text: "Project rooms with clear membership" },
+  { icon: Upload, text: "Every file fingerprinted with SHA-256" },
+  { icon: ShieldCheck, text: "Private links that expire in a minute" },
+];
 
 export default function SignIn() {
   const { user, signIn } = useAuth();
@@ -32,68 +39,133 @@ export default function SignIn() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      <div className="w-full max-w-sm space-y-6">
-        <div className="flex flex-col items-center gap-3 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-            <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+    <div className="grid min-h-svh bg-background lg:grid-cols-[1.1fr_1fr]">
+      <aside className="relative hidden overflow-hidden bg-primary text-primary-foreground lg:flex">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-white/10 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-32 -left-16 size-96 rounded-full bg-white/10 blur-3xl"
+        />
+        <motion.div
+          className="relative flex flex-col justify-between gap-12 p-12"
+          initial={{ opacity: 0, x: -16 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="flex items-center gap-3">
+            <div className="flex size-10 items-center justify-center rounded-xl bg-white/15 backdrop-blur">
+              <ShieldCheck className="size-5" aria-hidden="true" />
+            </div>
+            <span className="text-lg font-semibold">Team File Drop</span>
           </div>
-          <div>
-            <h1 className="text-2xl font-semibold tracking-tight">Team File Drop</h1>
-            <p className="text-sm text-muted-foreground">Secure file sharing for your project rooms</p>
+          <div className="space-y-6">
+            <h2 className="text-4xl font-semibold leading-tight tracking-tight">
+              Share project files with the people who need them.
+            </h2>
+            <ul className="space-y-3">
+              {HIGHLIGHTS.map((item, index) => (
+                <motion.li
+                  key={item.text}
+                  className="flex items-center gap-3 text-sm text-primary-foreground/90"
+                  initial={{ opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.15 + index * 0.08, duration: 0.35 }}
+                >
+                  <span className="flex size-8 items-center justify-center rounded-lg bg-white/15">
+                    <item.icon className="size-4" aria-hidden="true" />
+                  </span>
+                  {item.text}
+                </motion.li>
+              ))}
+            </ul>
           </div>
-        </div>
+          <p className="text-xs text-primary-foreground/70">Access is limited to approved members of each room.</p>
+        </motion.div>
+      </aside>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Sign in</CardTitle>
-            <CardDescription>Use the email and password on your account.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-              <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  disabled={submitting}
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
-                <Input
-                  id="password"
-                  type="password"
-                  autoComplete="current-password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  disabled={submitting}
-                />
-              </div>
-              {error && (
-                <p role="alert" className="text-sm text-destructive">
-                  {error}
-                </p>
-              )}
-              <Button type="submit" className="w-full" disabled={submitting}>
-                {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />}
-                {submitting ? "Signing in…" : "Sign in"}
-              </Button>
-            </form>
-            <p className="mt-4 text-center text-sm text-muted-foreground">
-              New to Team File Drop?{" "}
-              <Link to="/register" className="font-medium text-primary hover:underline">
-                Create an account
-              </Link>
-            </p>
-          </CardContent>
-        </Card>
-      </div>
+      <main className="flex items-center justify-center p-4 sm:p-8">
+        <motion.div
+          className="w-full max-w-sm space-y-6"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="flex flex-col items-center gap-3 text-center lg:hidden">
+            <div className="flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
+              <ShieldCheck className="size-6" aria-hidden="true" />
+            </div>
+            <div>
+              <h1 className="text-2xl font-semibold tracking-tight">Team File Drop</h1>
+              <p className="text-sm text-muted-foreground">Secure file sharing for your project rooms</p>
+            </div>
+          </div>
+
+          <Card className="border-border/80 shadow-lg shadow-primary/5">
+            <CardHeader className="space-y-1.5">
+              <CardTitle className="text-2xl">Welcome back</CardTitle>
+              <CardDescription>Sign in with the email and password on your account.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="you@company.com"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    disabled={submitting}
+                    aria-invalid={error ? true : undefined}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="password">Password</Label>
+                  <Input
+                    id="password"
+                    type="password"
+                    autoComplete="current-password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    disabled={submitting}
+                    aria-invalid={error ? true : undefined}
+                  />
+                </div>
+                {error ? (
+                  <motion.p
+                    role="alert"
+                    className="rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive"
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                  >
+                    {error}
+                  </motion.p>
+                ) : null}
+                <Button type="submit" size="lg" className="w-full" disabled={submitting}>
+                  {submitting ? (
+                    <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  )}
+                  {submitting ? "Signing in…" : "Sign in"}
+                </Button>
+              </form>
+              <p className="mt-6 text-center text-sm text-muted-foreground">
+                New to Team File Drop?{" "}
+                <Link to="/register" className="font-medium text-primary underline-offset-4 hover:underline">
+                  Create an account
+                </Link>
+              </p>
+            </CardContent>
+          </Card>
+        </motion.div>
+      </main>
     </div>
   );
 }
