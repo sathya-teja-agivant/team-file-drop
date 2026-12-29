@@ -59,14 +59,14 @@
 
     --radius: 0.5rem;
 
-    --sidebar-background: 225 43% 95%;
-    --sidebar-foreground: 240 52% 11%;
-    --sidebar-primary: 230 52% 39%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 225 75% 97%;
-    --sidebar-accent-foreground: 230 52% 39%;
-    --sidebar-border: 240 16% 92%;
-    --sidebar-ring: 230 52% 39%;
+    --sidebar-background: 230 52% 39%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 230 52% 39%;
+    --sidebar-accent: 230 60% 48%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 230 52% 50%;
+    --sidebar-ring: 0 0% 100%;
 
     --chart-1: 230 52% 39%;
     --chart-2: 276 100% 44%;
@@ -119,8 +119,8 @@
 
   /* Sidebar: a solid soft brand tint with no gradient, so it reads as one calm panel. */
   .sidebar-surface {
-    background-color: #eceff8;
-    background-image: none;
+    background-color: #31439b;
+    background-image: linear-gradient(160deg, #31439b 0%, #3b12b1 60%, #631ea1 100%);
   }
 
   /* Brand panel: the Agivant gradient, used as an accent surface, not a page background. */

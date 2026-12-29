@@ -107,7 +107,7 @@ function SidebarLayout({
                     <SidebarMenuButton
                       asChild
                       isActive={isActive(item.href)}
-                      className="h-10 rounded-lg transition-all duration-200 hover:translate-x-0.5 data-[active=true]:bg-primary data-[active=true]:text-primary-foreground data-[active=true]:shadow-[inset_0_-1px_0_0_rgba(14,14,44,0.4)] data-[active=true]:hover:bg-primary/90"
+                      className="h-10 rounded-lg transition-all duration-200 hover:translate-x-0.5 data-[active=true]:bg-white data-[active=true]:font-semibold data-[active=true]:text-[#31439b] data-[active=true]:shadow-[inset_0_-1px_0_0_rgba(14,14,44,0.4)] data-[active=true]:hover:bg-white/90"
                     >
                       <Link to={item.href}>
                         <item.icon />
