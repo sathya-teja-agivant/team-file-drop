@@ -91,7 +91,7 @@ function SidebarLayout({
   const { pathname } = useLocation();
   return (
     <SidebarProvider>
-      <Sidebar className="border-r border-sidebar-border bg-sidebar">
+      <Sidebar className="sidebar-surface border-r border-sidebar-border">
         <SidebarHeader className="px-4 py-5">
           <div className="flex items-center gap-3 font-semibold text-sidebar-foreground">
             {logo ?? <span className="brand-edge size-8 rounded-lg shadow-sm" />}

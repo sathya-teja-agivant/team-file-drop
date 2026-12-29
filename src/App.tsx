@@ -3,7 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Outlet, Link } from "react-router-dom";
 import {
   Activity,
   FolderKanban,
@@ -21,6 +21,7 @@ import Register from "./pages/Register";
 import RoomDetail from "./pages/RoomDetail";
 import Rooms from "./pages/Rooms";
 import SignIn from "./pages/SignIn";
+import Profile from "./pages/Profile";
 import UsersPage from "./pages/Users";
 
 const queryClient = new QueryClient();
@@ -62,12 +63,43 @@ function AccountFooter() {
   );
 }
 
+function ProfileButton() {
+  const user = useUser();
+  if (!user) return null;
+  const initials = user.name
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+  return (
+    <Button
+      asChild
+      variant="ghost"
+      className="h-10 gap-2 rounded-full px-1.5 pr-3 transition-transform duration-200 hover:scale-[1.02]"
+    >
+      <Link to="/profile" aria-label="Open your profile">
+        <span className="flex size-8 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground shadow-[inset_0_-1px_0_0_rgba(14,14,44,0.4)]">
+          {initials}
+        </span>
+        <span className="hidden text-sm font-medium sm:inline">{user.name}</span>
+      </Link>
+    </Button>
+  );
+}
+
 function ProtectedLayout() {
   const user = useUser();
   const nav = user?.role === "super_admin" ? [...NAV, ...SUPER_ADMIN_NAV] : NAV;
   return (
     <RequireSignIn>
-      <AppShell appName="Team File Drop" logo={<AppLogo />} nav={nav} footer={<AccountFooter />}>
+      <AppShell
+        appName="Team File Drop"
+        logo={<AppLogo />}
+        nav={nav}
+        footer={<AccountFooter />}
+        topBar={<ProfileButton />}
+      >
         <Outlet />
       </AppShell>
     </RequireSignIn>
@@ -90,6 +122,7 @@ const App = () => (
               <Route path="/rooms/:id" element={<RoomDetail />} />
               <Route path="/activity" element={<ActivityPage />} />
               <Route path="/users" element={<UsersPage />} />
+              <Route path="/profile" element={<Profile />} />
             </Route>
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
