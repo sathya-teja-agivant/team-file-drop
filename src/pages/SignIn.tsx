@@ -40,7 +40,7 @@ export default function SignIn() {
 
   return (
     <div className="grid min-h-svh bg-background lg:grid-cols-[1.1fr_1fr]">
-      <aside className="relative hidden overflow-hidden bg-primary text-primary-foreground lg:flex">
+      <aside className="brand-panel relative hidden overflow-hidden text-primary-foreground lg:flex">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-white/10 blur-3xl"
@@ -94,7 +94,7 @@ export default function SignIn() {
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="flex flex-col items-center gap-3 text-center lg:hidden">
-            <div className="flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
+            <div className="brand-edge flex size-12 items-center justify-center rounded-xl text-white shadow-sm">
               <ShieldCheck className="size-6" aria-hidden="true" />
             </div>
             <div>
@@ -103,7 +103,8 @@ export default function SignIn() {
             </div>
           </div>
 
-          <Card className="border-border/80 shadow-lg shadow-primary/5">
+          <Card className="relative overflow-hidden border-border/80 shadow-lg shadow-primary/5">
+            <div className="brand-edge absolute inset-x-0 top-0 h-1" aria-hidden="true" />
             <CardHeader className="space-y-1.5">
               <CardTitle className="text-2xl">Welcome back</CardTitle>
               <CardDescription>Sign in with the email and password on your account.</CardDescription>
@@ -120,6 +121,7 @@ export default function SignIn() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
+                    className="field-focus"
                     disabled={submitting}
                     aria-invalid={error ? true : undefined}
                   />
@@ -133,6 +135,7 @@ export default function SignIn() {
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
+                    className="field-focus"
                     disabled={submitting}
                     aria-invalid={error ? true : undefined}
                   />
@@ -147,7 +150,7 @@ export default function SignIn() {
                     {error}
                   </motion.p>
                 ) : null}
-                <Button type="submit" size="lg" className="w-full" disabled={submitting}>
+                <Button type="submit" size="lg" className="btn-press w-full" disabled={submitting}>
                   {submitting ? (
                     <Loader2 className="size-4 animate-spin" aria-hidden="true" />
                   ) : (

@@ -116,4 +116,46 @@
   .brand-edge {
     background-image: var(--gradient-brand);
   }
+
+  /* Brand panel: the Agivant gradient, used as an accent surface, not a page background. */
+  .brand-panel {
+    background-image: linear-gradient(100deg, #0a03c5 0%, #3b12b1 42%, #631ea1 78%, #8c2b90 100%);
+  }
+
+  /* Pressable button: lifts on hover, sinks on press, keeps the brand inset shadow. */
+  .btn-press {
+    transition:
+      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.2s ease,
+      filter 0.2s ease;
+    box-shadow: var(--shadow-primary);
+  }
+
+  .btn-press:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+  }
+
+  .btn-press:active:not(:disabled) {
+    transform: translateY(1px) scale(0.985);
+  }
+
+  .btn-press:focus-visible {
+    outline: none;
+    box-shadow:
+      var(--shadow-primary),
+      0 0 0 3px rgba(49, 67, 155, 0.25);
+  }
+
+  /* Text fields: a soft brand ring fades in on focus. */
+  .field-focus {
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .field-focus:focus-visible {
+    border-color: var(--action-primary);
+    box-shadow: 0 0 0 3px rgba(49, 67, 155, 0.15);
+  }
 }

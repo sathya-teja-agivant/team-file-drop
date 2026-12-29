@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
+import { motion } from "motion/react";
 import { CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -57,9 +58,14 @@ export default function Register() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      <div className="w-full max-w-sm space-y-6">
+      <motion.div
+        className="w-full max-w-sm space-y-6"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      >
         <div className="flex flex-col items-center gap-3 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+          <div className="brand-edge flex h-12 w-12 items-center justify-center rounded-xl text-white shadow-sm">
             <ShieldCheck className="h-6 w-6" aria-hidden="true" />
           </div>
           <div>
@@ -68,7 +74,8 @@ export default function Register() {
           </div>
         </div>
 
-        <Card>
+        <Card className="relative overflow-hidden shadow-lg shadow-primary/5">
+          <div className="brand-edge absolute inset-x-0 top-0 h-1" aria-hidden="true" />
           {message ? (
             <>
               <CardHeader>
@@ -99,6 +106,7 @@ export default function Register() {
                       autoComplete="name"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
+                      className="field-focus"
                       disabled={submitting}
                       aria-invalid={Boolean(fieldErrors.name)}
                       aria-describedby={fieldErrors.name ? "name-error" : undefined}
@@ -117,6 +125,7 @@ export default function Register() {
                       autoComplete="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
+                      className="field-focus"
                       disabled={submitting}
                       aria-invalid={Boolean(fieldErrors.email)}
                       aria-describedby={fieldErrors.email ? "email-error" : undefined}
@@ -135,6 +144,7 @@ export default function Register() {
                       autoComplete="new-password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
+                      className="field-focus"
                       disabled={submitting}
                       aria-invalid={Boolean(fieldErrors.password)}
                       aria-describedby={fieldErrors.password ? "password-error" : "password-hint"}
@@ -154,7 +164,7 @@ export default function Register() {
                       {error}
                     </p>
                   )}
-                  <Button type="submit" className="w-full" disabled={submitting}>
+                  <Button type="submit" className="btn-press w-full" disabled={submitting}>
                     {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />}
                     {submitting ? "Creating account…" : "Create account"}
                   </Button>
@@ -169,7 +179,7 @@ export default function Register() {
             </>
           )}
         </Card>
-      </div>
+      </motion.div>
     </div>
   );
 }
