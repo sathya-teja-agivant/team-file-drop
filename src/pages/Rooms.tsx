@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { ChevronRight, FolderKanban, Plus } from "lucide-react";
+import { ChevronRight, FileText, FolderKanban, Plus, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -20,6 +20,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { FadeIn, Pressable, Stagger, StaggerItem } from "@/components/motion";
 import { EmptyState } from "@/components/states/EmptyState";
 import { ErrorState } from "@/components/states/ErrorState";
 import { LoadingState } from "@/components/states/LoadingState";
@@ -62,39 +63,52 @@ function roomBadge(room: RoomSummary) {
 
 function RoomCard({ room }: { room: RoomSummary }) {
   return (
-    <Link
-      to={`/rooms/${room.id}`}
-      className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-    >
-      <Card className="h-full transition-shadow group-hover:shadow-md">
-        <CardContent className="flex h-full flex-col gap-4 p-5">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <FolderKanban className="size-4" aria-hidden="true" />
+    <Pressable className="h-full">
+      <Link
+        to={`/rooms/${room.id}`}
+        className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <Card className="relative h-full overflow-hidden border-border/70 transition-shadow duration-200 group-hover:border-primary/30 group-hover:shadow-lg">
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-primary/70 to-secondary"
+          />
+          <CardContent className="flex h-full flex-col gap-4 p-5">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15 transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                  <FolderKanban className="size-5" aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <h2 className="truncate text-base font-semibold">{room.name}</h2>
+                  <p className="truncate text-xs text-muted-foreground">Admin: {room.adminName ?? "Unassigned"}</p>
+                </div>
               </div>
-              <h2 className="truncate font-semibold">{room.name}</h2>
+              {roomBadge(room)}
             </div>
-            {roomBadge(room)}
-          </div>
-          <p className="line-clamp-2 min-h-10 flex-1 text-sm text-muted-foreground">
-            {room.description || "No description yet."}
-          </p>
-          <div className="flex items-center justify-between gap-3 border-t pt-3 text-sm text-muted-foreground">
-            <span className="min-w-0 truncate">Admin: {room.adminName ?? "Unassigned"}</span>
-            <span className="flex shrink-0 items-center gap-3">
-              <span>
-                {room.memberCount} {room.memberCount === 1 ? "member" : "members"}
-              </span>
-              <span>
-                {room.fileCount} {room.fileCount === 1 ? "file" : "files"}
-              </span>
-              <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-            </span>
-          </div>
-        </CardContent>
-      </Card>
-    </Link>
+            <p className="line-clamp-2 min-h-10 flex-1 text-sm text-muted-foreground">
+              {room.description || "No description yet."}
+            </p>
+            <div className="grid grid-cols-2 gap-2 border-t pt-4">
+              <div className="flex items-center gap-2 rounded-lg bg-muted/60 px-3 py-2 text-sm">
+                <Users className="size-4 text-muted-foreground" aria-hidden="true" />
+                <span className="font-semibold tabular-nums">{room.memberCount}</span>
+                <span className="text-muted-foreground">{room.memberCount === 1 ? "member" : "members"}</span>
+              </div>
+              <div className="flex items-center gap-2 rounded-lg bg-muted/60 px-3 py-2 text-sm">
+                <FileText className="size-4 text-muted-foreground" aria-hidden="true" />
+                <span className="font-semibold tabular-nums">{room.fileCount}</span>
+                <span className="text-muted-foreground">{room.fileCount === 1 ? "file" : "files"}</span>
+              </div>
+            </div>
+            <div className="flex items-center justify-end gap-1 text-sm font-medium text-primary">
+              Open room
+              <ChevronRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+            </div>
+          </CardContent>
+        </Card>
+      </Link>
+    </Pressable>
   );
 }
 
@@ -272,11 +286,15 @@ export default function Rooms() {
           action={createButton}
         />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {data.map((room) => (
-            <RoomCard key={room.id} room={room} />
-          ))}
-        </div>
+        <FadeIn>
+          <Stagger className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {data.map((room) => (
+              <StaggerItem key={room.id}>
+                <RoomCard room={room} />
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </FadeIn>
       )}
 
       {isSuper ? <CreateRoomDialog open={createOpen} onOpenChange={setCreateOpen} /> : null}
