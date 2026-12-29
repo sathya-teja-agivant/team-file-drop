@@ -20,8 +20,9 @@ export function PageHeader({
 }) {
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-      <div className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+      <div className="space-y-1.5">
+        <span className="brand-edge block h-1 w-10 rounded-full" aria-hidden="true" />
+        <h1 className="pt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
           {title}
         </h1>
         {description ? (

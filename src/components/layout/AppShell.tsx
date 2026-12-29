@@ -118,7 +118,7 @@ function SidebarLayout({
         </SidebarContent>
         {footer ? <SidebarFooter>{footer}</SidebarFooter> : null}
       </Sidebar>
-      <SidebarInset>
+      <SidebarInset className="app-canvas">
         <header className="sticky top-0 z-10 flex h-14 items-center gap-2 border-b bg-background/85 px-4 shadow-[0_1px_0_0_rgba(14,14,44,0.02)] backdrop-blur-md">
           <SidebarTrigger className="transition-colors" />
           <Separator orientation="vertical" className="h-5" />
