@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { motion } from "motion/react";
 import { ArrowRight, FolderKanban, Loader2, ShieldCheck, Upload } from "lucide-react";
+import { AuthIllustration } from "@/components/auth/AuthIllustration";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -65,6 +66,7 @@ export default function SignIn() {
             <h2 className="text-4xl font-semibold leading-tight tracking-tight">
               Share project files with the people who need them.
             </h2>
+            <AuthIllustration className="text-white" />
             <ul className="space-y-3">
               {HIGHLIGHTS.map((item, index) => (
                 <motion.li

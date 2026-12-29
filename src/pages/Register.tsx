@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
+import { AuthIllustration } from "@/components/auth/AuthIllustration";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -64,6 +65,7 @@ export default function Register() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       >
+        <AuthIllustration className="mx-auto w-44 text-primary" />
         <div className="flex flex-col items-center gap-3 text-center">
           <div className="brand-edge flex h-12 w-12 items-center justify-center rounded-xl text-white shadow-sm">
             <ShieldCheck className="h-6 w-6" aria-hidden="true" />
