@@ -91,20 +91,24 @@ function SidebarLayout({
   const { pathname } = useLocation();
   return (
     <SidebarProvider>
-      <Sidebar>
-        <SidebarHeader className="px-4 py-4">
-          <div className="flex items-center gap-2 font-semibold">
-            {logo}
-            <span className="truncate">{appName}</span>
+      <Sidebar className="border-r border-sidebar-border bg-sidebar">
+        <SidebarHeader className="px-4 py-5">
+          <div className="flex items-center gap-3 font-semibold text-sidebar-foreground">
+            {logo ?? <span className="brand-edge size-8 rounded-lg shadow-sm" />}
+            <span className="truncate text-base">{appName}</span>
           </div>
         </SidebarHeader>
-        <SidebarContent>
+        <SidebarContent className="px-2">
           <SidebarGroup>
             <SidebarGroupContent>
-              <SidebarMenu>
+              <SidebarMenu className="gap-1">
                 {nav.map((item) => (
                   <SidebarMenuItem key={item.href}>
-                    <SidebarMenuButton asChild isActive={isActive(item.href)}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={isActive(item.href)}
+                      className="h-10 rounded-lg transition-all duration-200 hover:translate-x-0.5 data-[active=true]:bg-primary data-[active=true]:text-primary-foreground data-[active=true]:shadow-[inset_0_-1px_0_0_rgba(14,14,44,0.4)] data-[active=true]:hover:bg-primary/90"
+                    >
                       <Link to={item.href}>
                         <item.icon />
                         <span>{item.label}</span>
@@ -116,7 +120,9 @@ function SidebarLayout({
             </SidebarGroupContent>
           </SidebarGroup>
         </SidebarContent>
-        {footer ? <SidebarFooter>{footer}</SidebarFooter> : null}
+        {footer ? (
+          <SidebarFooter className="border-t border-sidebar-border p-3">{footer}</SidebarFooter>
+        ) : null}
       </Sidebar>
       <SidebarInset className="app-canvas">
         <header className="sticky top-0 z-10 flex h-14 items-center gap-2 border-b bg-background/85 px-4 shadow-[0_1px_0_0_rgba(14,14,44,0.02)] backdrop-blur-md">
