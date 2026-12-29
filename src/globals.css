@@ -117,12 +117,10 @@
     background-image: var(--gradient-brand);
   }
 
-  /* Sidebar: a pale brand wash fading down from a soft glow at the top. */
+  /* Sidebar: a solid soft brand tint with no gradient, so it reads as one calm panel. */
   .sidebar-surface {
-    background-color: var(--surface-soft);
-    background-image:
-      radial-gradient(18rem 14rem at 0% 0%, rgba(133, 0, 223, 0.12), transparent 70%),
-      linear-gradient(180deg, #ffffff 0%, #f4f6fc 100%);
+    background-color: #eceff8;
+    background-image: none;
   }
 
   /* Brand panel: the Agivant gradient, used as an accent surface, not a page background. */
