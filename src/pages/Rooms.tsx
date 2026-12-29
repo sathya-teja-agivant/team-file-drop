@@ -20,6 +20,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { StatCard } from "@/components/layout/StatCard";
 import { FadeIn, Pressable, Stagger, StaggerItem } from "@/components/motion";
 import { EmptyState } from "@/components/states/EmptyState";
 import { ErrorState } from "@/components/states/ErrorState";
@@ -55,32 +56,37 @@ async function fetchUsers(): Promise<ManagedUser[]> {
   return (await res.json()) as ManagedUser[];
 }
 
+function roomColor(index: number) {
+  return `hsl(var(--chart-${(index % 5) + 1}))`;
+}
+
 function roomBadge(room: RoomSummary) {
   if (room.isAdmin) return <Badge>Room Admin</Badge>;
   if (room.canManage) return <Badge variant="secondary">Super Admin</Badge>;
   return <Badge variant="secondary">Member</Badge>;
 }
 
-function RoomCard({ room }: { room: RoomSummary }) {
+function RoomCard({ room, index }: { room: RoomSummary; index: number }) {
   return (
     <Pressable className="h-full">
       <Link
         to={`/rooms/${room.id}`}
         className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        <Card className="relative h-full overflow-hidden border-border/70 transition-shadow duration-200 group-hover:border-primary/30 group-hover:shadow-lg">
-          <span
+        <Card className="relative h-full overflow-hidden transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-md">
+          <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-primary/70 to-secondary"
+            className="h-1.5"
+            style={{ backgroundColor: roomColor(index) }}
           />
           <CardContent className="flex h-full flex-col gap-4 p-5">
             <div className="flex items-start justify-between gap-3">
               <div className="flex min-w-0 items-center gap-3">
-                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15 transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                  <FolderKanban className="size-5" aria-hidden="true" />
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent text-primary shadow-[inset_0_-1px_0_0_rgba(14,14,44,0.08)] transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                  <FolderKanban className="size-4" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <h2 className="truncate text-base font-semibold">{room.name}</h2>
+                  <h2 className="truncate font-semibold">{room.name}</h2>
                   <p className="truncate text-xs text-muted-foreground">Admin: {room.adminName ?? "Unassigned"}</p>
                 </div>
               </div>
@@ -89,21 +95,15 @@ function RoomCard({ room }: { room: RoomSummary }) {
             <p className="line-clamp-2 min-h-10 flex-1 text-sm text-muted-foreground">
               {room.description || "No description yet."}
             </p>
-            <div className="grid grid-cols-2 gap-2 border-t pt-4">
-              <div className="flex items-center gap-2 rounded-lg bg-muted/60 px-3 py-2 text-sm">
-                <Users className="size-4 text-muted-foreground" aria-hidden="true" />
-                <span className="font-semibold tabular-nums">{room.memberCount}</span>
-                <span className="text-muted-foreground">{room.memberCount === 1 ? "member" : "members"}</span>
-              </div>
-              <div className="flex items-center gap-2 rounded-lg bg-muted/60 px-3 py-2 text-sm">
-                <FileText className="size-4 text-muted-foreground" aria-hidden="true" />
-                <span className="font-semibold tabular-nums">{room.fileCount}</span>
-                <span className="text-muted-foreground">{room.fileCount === 1 ? "file" : "files"}</span>
-              </div>
-            </div>
-            <div className="flex items-center justify-end gap-1 text-sm font-medium text-primary">
-              Open room
-              <ChevronRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+            <div className="mt-auto flex items-center justify-between border-t pt-3 text-sm text-muted-foreground">
+              <span>
+                {room.memberCount} {room.memberCount === 1 ? "member" : "members"} ·{" "}
+                {room.fileCount} {room.fileCount === 1 ? "file" : "files"}
+              </span>
+              <span className="inline-flex items-center gap-0.5 font-medium text-primary">
+                Open
+                <ChevronRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+              </span>
             </div>
           </CardContent>
         </Card>
@@ -248,23 +248,28 @@ export default function Rooms() {
   if (!user) return null;
 
   const createButton = isSuper ? (
-    <Button onClick={() => setCreateOpen(true)}>
+    <Button className="btn-press" onClick={() => setCreateOpen(true)}>
       <Plus className="size-4" aria-hidden="true" />
       New room
     </Button>
   ) : null;
 
+  const totalMembers = (data ?? []).reduce((sum, room) => sum + room.memberCount, 0);
+  const totalFiles = (data ?? []).reduce((sum, room) => sum + room.fileCount, 0);
+
   return (
     <PageContainer>
-      <PageHeader
-        title="Project rooms"
-        description={
-          isSuper
-            ? "Create rooms, assign Room Admins and open any room."
-            : "The rooms you belong to, and the rooms you administer."
-        }
-        actions={createButton}
-      />
+      <FadeIn>
+        <PageHeader
+          title="Project rooms"
+          description={
+            isSuper
+              ? "Create rooms, assign Room Admins and open any room."
+              : "The rooms you belong to, and the rooms you administer."
+          }
+          actions={createButton}
+        />
+      </FadeIn>
 
       {isLoading ? (
         <LoadingState variant="cards" count={3} />
@@ -286,15 +291,27 @@ export default function Rooms() {
           action={createButton}
         />
       ) : (
-        <FadeIn>
+        <>
+          <Stagger className="grid gap-4 sm:grid-cols-3">
+            <StaggerItem>
+              <StatCard label="Project rooms" value={data.length} icon={FolderKanban} />
+            </StaggerItem>
+            <StaggerItem>
+              <StatCard label="Total files" value={totalFiles} icon={FileText} />
+            </StaggerItem>
+            <StaggerItem>
+              <StatCard label="Room memberships" value={totalMembers} icon={Users} />
+            </StaggerItem>
+          </Stagger>
+
           <Stagger className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {data.map((room) => (
+            {data.map((room, index) => (
               <StaggerItem key={room.id}>
-                <RoomCard room={room} />
+                <RoomCard room={room} index={index} />
               </StaggerItem>
             ))}
           </Stagger>
-        </FadeIn>
+        </>
       )}
 
       {isSuper ? <CreateRoomDialog open={createOpen} onOpenChange={setCreateOpen} /> : null}

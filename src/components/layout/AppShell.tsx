@@ -33,6 +33,7 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
+  SidebarGroupLabel,
   SidebarHeader,
   SidebarInset,
   SidebarMenu,
@@ -92,14 +93,24 @@ function SidebarLayout({
   return (
     <SidebarProvider>
       <Sidebar className="sidebar-surface border-r border-sidebar-border">
-        <SidebarHeader className="px-4 py-5">
-          <div className="flex items-center gap-3 font-semibold text-sidebar-foreground">
+        <SidebarHeader className="flex h-14 justify-center border-b border-sidebar-border px-4">
+          <div className="flex items-center gap-3 text-sidebar-foreground">
             {logo ?? <span className="brand-edge size-8 rounded-lg shadow-sm" />}
-            <span className="truncate text-base">{appName}</span>
+            <div className="min-w-0 leading-tight">
+              <p className="truncate text-sm font-semibold tracking-tight text-foreground">
+                {appName}
+              </p>
+              <p className="truncate text-[11px] font-normal text-muted-foreground">
+                Secure workspace
+              </p>
+            </div>
           </div>
         </SidebarHeader>
-        <SidebarContent className="px-2">
-          <SidebarGroup>
+        <SidebarContent className="px-3 py-4">
+          <SidebarGroup className="p-0">
+            <SidebarGroupLabel className="mb-1.5 h-auto px-3 text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground/80">
+              Navigation
+            </SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu className="gap-1">
                 {nav.map((item) => (
@@ -107,7 +118,7 @@ function SidebarLayout({
                     <SidebarMenuButton
                       asChild
                       isActive={isActive(item.href)}
-                      className="h-10 rounded-lg transition-all duration-200 hover:translate-x-0.5 data-[active=true]:bg-white data-[active=true]:font-semibold data-[active=true]:text-[#31439b] data-[active=true]:shadow-[inset_0_-1px_0_0_rgba(14,14,44,0.4)] data-[active=true]:hover:bg-white/90"
+                      className="h-10 gap-3 rounded-lg pl-3.5 pr-3 text-[13.5px] font-medium"
                     >
                       <Link to={item.href}>
                         <item.icon />
@@ -121,7 +132,7 @@ function SidebarLayout({
           </SidebarGroup>
         </SidebarContent>
         {footer ? (
-          <SidebarFooter className="border-t border-sidebar-border p-3">{footer}</SidebarFooter>
+          <SidebarFooter className="border-t border-sidebar-border/80 p-3">{footer}</SidebarFooter>
         ) : null}
       </Sidebar>
       <SidebarInset className="app-canvas">

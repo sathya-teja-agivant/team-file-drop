@@ -59,14 +59,14 @@
 
     --radius: 0.5rem;
 
-    --sidebar-background: 291 73% 29%;
-    --sidebar-foreground: 0 0% 100%;
-    --sidebar-primary: 0 0% 100%;
-    --sidebar-primary-foreground: 291 73% 29%;
-    --sidebar-accent: 298 54% 37%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 291 60% 40%;
-    --sidebar-ring: 0 0% 100%;
+    --sidebar-background: 225 33% 98%;
+    --sidebar-foreground: 240 52% 11%;
+    --sidebar-primary: 230 52% 39%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 228 60% 95%;
+    --sidebar-accent-foreground: 230 52% 39%;
+    --sidebar-border: 240 16% 90%;
+    --sidebar-ring: 230 52% 39%;
 
     --chart-1: 230 52% 39%;
     --chart-2: 276 100% 44%;
@@ -117,10 +117,10 @@
     background-image: var(--gradient-brand);
   }
 
-  /* Sidebar: the brand gradient shows through the shadcn panel, which is made transparent here. */
+  /* Sidebar: clean, airy light neutral surface with subtle brand-indigo active state. */
   .sidebar-surface {
-    background-color: #0200c5;
-    background-image: linear-gradient(100deg, #0a03c5 0%, #3b12b1 42%, #631ea1 78%, #8c2b90 100%);
+    background-color: #f8f9fc;
+    background-image: linear-gradient(180deg, #fafbfe 0%, #f5f7fb 100%);
   }
 
   .sidebar-surface [data-sidebar="sidebar"] {
@@ -128,38 +128,66 @@
   }
 
   .sidebar-surface [data-sidebar="menu-item"] {
-    animation: sidebar-item-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: sidebar-item-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .sidebar-surface [data-sidebar="menu-item"]:nth-child(2) { animation-delay: 0.05s; }
-  .sidebar-surface [data-sidebar="menu-item"]:nth-child(3) { animation-delay: 0.1s; }
-  .sidebar-surface [data-sidebar="menu-item"]:nth-child(4) { animation-delay: 0.15s; }
-  .sidebar-surface [data-sidebar="menu-item"]:nth-child(5) { animation-delay: 0.2s; }
-  .sidebar-surface [data-sidebar="menu-item"]:nth-child(6) { animation-delay: 0.25s; }
+  .sidebar-surface [data-sidebar="menu-item"]:nth-child(2) { animation-delay: 0.03s; }
+  .sidebar-surface [data-sidebar="menu-item"]:nth-child(3) { animation-delay: 0.06s; }
+  .sidebar-surface [data-sidebar="menu-item"]:nth-child(4) { animation-delay: 0.09s; }
+  .sidebar-surface [data-sidebar="menu-item"]:nth-child(5) { animation-delay: 0.12s; }
+  .sidebar-surface [data-sidebar="menu-item"]:nth-child(6) { animation-delay: 0.15s; }
 
   .sidebar-surface [data-sidebar="menu-button"] {
+    position: relative;
+    color: #4a4a68;
     transition:
-      background-color 0.25s ease,
-      color 0.25s ease,
-      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.25s ease;
+      background-color 0.18s ease,
+      color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+
+  .sidebar-surface [data-sidebar="menu-button"] svg {
+    color: #6b6b85;
+    transition: color 0.18s ease;
   }
 
   .sidebar-surface [data-sidebar="menu-button"]:hover {
-    transform: translateX(4px);
-    background-color: rgba(255, 255, 255, 0.14);
+    background-color: #edf0f7;
+    color: #0e0e2c;
+  }
+
+  .sidebar-surface [data-sidebar="menu-button"]:hover svg {
+    color: #0e0e2c;
   }
 
   .sidebar-surface [data-sidebar="menu-button"][data-active="true"] {
     background-color: #ffffff;
     color: #31439b;
-    box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.35);
+    font-weight: 600;
+    box-shadow:
+      0 1px 2px rgba(14, 14, 44, 0.06),
+      inset 0 0 0 1px rgba(49, 67, 155, 0.14);
+  }
+
+  .sidebar-surface [data-sidebar="menu-button"][data-active="true"] svg {
+    color: #31439b;
+  }
+
+  .sidebar-surface [data-sidebar="menu-button"][data-active="true"]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 22%;
+    bottom: 22%;
+    width: 3px;
+    border-radius: 0 9999px 9999px 0;
+    background-color: #31439b;
   }
 
   @keyframes sidebar-item-in {
     from {
       opacity: 0;
-      transform: translateX(-10px);
+      transform: translateX(-4px);
     }
     to {
       opacity: 1;
@@ -172,22 +200,69 @@
     background-image: linear-gradient(100deg, #0a03c5 0%, #3b12b1 42%, #631ea1 78%, #8c2b90 100%);
   }
 
-  /* Pressable button: lifts on hover, sinks on press, keeps the brand inset shadow. */
-  .btn-press {
+  /* Global subtle tactile animation for interactive buttons. */
+  button:not(:disabled):not([data-sidebar="menu-button"]) {
     transition:
       transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 0.2s ease,
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      filter 0.2s ease;
+  }
+
+  button:not(:disabled):not([data-sidebar="menu-button"]):active {
+    transform: translateY(1px) scale(0.97);
+  }
+
+  button:not(:disabled):not([data-sidebar="menu-button"]) svg {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  button:not(:disabled):not([data-sidebar="menu-button"]):hover svg {
+    transform: scale(1.08);
+  }
+
+  /* Pressable button: lifts on hover, sheen sweep, sinks on press, keeps the brand inset shadow. */
+  .btn-press {
+    position: relative;
+    overflow: hidden;
+    transition:
+      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.22s ease,
       filter 0.2s ease;
     box-shadow: var(--shadow-primary);
   }
 
+  .btn-press::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.22) 50%,
+      transparent 80%
+    );
+    transform: translateX(-100%);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
   .btn-press:hover:not(:disabled) {
-    transform: translateY(-1px);
+    transform: translateY(-1.5px);
     filter: brightness(1.06);
+    box-shadow:
+      inset 0 -1px 0 0 rgba(14, 14, 44, 0.35),
+      0 8px 18px -6px rgba(49, 67, 155, 0.35);
+  }
+
+  .btn-press:hover:not(:disabled)::after {
+    transform: translateX(100%);
   }
 
   .btn-press:active:not(:disabled) {
-    transform: translateY(1px) scale(0.985);
+    transform: translateY(1px) scale(0.97);
   }
 
   .btn-press:focus-visible {

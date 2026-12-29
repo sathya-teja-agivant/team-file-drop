@@ -53,8 +53,11 @@ type DashboardData = {
 
 const ACTION_LABELS: Record<string, string> = {
   upload: "Uploaded a file",
+  file_uploaded: "Uploaded a file",
   download: "Downloaded a file",
+  file_downloaded: "Downloaded a file",
   delete: "Deleted a file",
+  file_deleted: "Deleted a file",
   member_add: "Added a member",
   member_remove: "Removed a member",
 };

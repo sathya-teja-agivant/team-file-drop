@@ -41,7 +41,7 @@ const ROLE_LABELS: Record<Role, string> = {
 
 function AppLogo() {
   return (
-    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#31439b] text-white shadow-sm">
       <ShieldCheck className="h-4 w-4" aria-hidden="true" />
     </div>
   );
@@ -50,13 +50,28 @@ function AppLogo() {
 function AccountFooter() {
   const { user, signOut } = useAuth();
   if (!user) return null;
+  const initials = user.name
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
   return (
-    <div className="flex items-center gap-3 p-2">
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-medium">{user.name}</p>
-        <p className="truncate text-xs text-muted-foreground">{ROLE_LABELS[user.role]}</p>
+    <div className="flex items-center gap-2.5 rounded-lg border border-sidebar-border bg-white px-2.5 py-2 shadow-[0_1px_2px_rgba(14,14,44,0.03)]">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-primary">
+        {initials}
+      </span>
+      <div className="min-w-0 flex-1 leading-tight">
+        <p className="truncate text-[13px] font-medium text-foreground">{user.name}</p>
+        <p className="truncate text-[11px] text-muted-foreground">{ROLE_LABELS[user.role]}</p>
       </div>
-      <Button variant="ghost" size="icon" aria-label="Sign out" onClick={() => void signOut()}>
+      <Button
+        variant="ghost"
+        size="icon"
+        aria-label="Sign out"
+        onClick={() => void signOut()}
+        className="h-8 w-8 shrink-0 text-muted-foreground hover:bg-muted hover:text-foreground"
+      >
         <LogOut className="h-4 w-4" aria-hidden="true" />
       </Button>
     </div>
