@@ -117,10 +117,10 @@
     background-image: var(--gradient-brand);
   }
 
-  /* Sidebar: the same brand gradient used on the cards. */
+  /* Sidebar: a warm purple-to-magenta gradient, with no blue. */
   .sidebar-surface {
     background-color: #711482;
-    background-image: var(--gradient-brand);
+    background-image: linear-gradient(160deg, #711482 0%, #8c2b90 100%);
   }
 
   /* Brand panel: the Agivant gradient, used as an accent surface, not a page background. */
